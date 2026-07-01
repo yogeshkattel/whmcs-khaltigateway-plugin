@@ -174,7 +174,7 @@ try {
     ]);
     exit;
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
     // Catch all unexpected errors
     $error_msg = "Exception caught: " . $e->getMessage();
     if (isset($gateway_module)) {

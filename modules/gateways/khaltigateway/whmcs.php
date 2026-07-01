@@ -15,7 +15,7 @@ function khaltigateway_acknowledge_whmcs_for_payment($post_data)
          *
          * Obtains the transaction ID from the post data.
          */
-        $khalti_transaction_id = $post_data["khalti_transaction_id"];
+        $khalti_transaction_id = $post_data["wh_transactionId"];
 
         $wh_payload = $post_data['wh_payload'];
         $wh_response = $post_data['wh_response'];
@@ -91,9 +91,11 @@ function khaltigateway_acknowledge_whmcs_for_payment($post_data)
          * @param int $invoiceId        Invoice ID
          * @param bool $paymentSuccess  Payment status
          */
-        callback3DSecureRedirect($wh_invoiceId, $wh_paymentSuccess);
+        if (function_exists('callback3DSecureRedirect')) {
+            callback3DSecureRedirect($wh_invoiceId, $wh_paymentSuccess);
+        }
 
-    } catch (Exception $e) {
+    } catch (Throwable $e) {
         /**
          * Log Transaction Failure.
          *
